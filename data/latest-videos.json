@@ -1,26 +1,26 @@
 {
-  "updated": "2026-11-28T17:38:04.082Z",
+  "updated": "2026-12-01T05:52:47.639Z",
   "channel": "https://www.youtube.com/@wasimfaizi-c4e",
   "videos": [
+    {
+      "id": "5o3lZCB_oJ4",
+      "title": "Muhammad Daood sahib",
+      "published": "2026-11-30T22:39:06+00:00",
+      "url": "https://www.youtube.com/watch?v=5o3lZCB_oJ4",
+      "short": false
+    },
+    {
+      "id": "Kp3dYOfrj44",
+      "title": "Wasim Amjad sahib",
+      "published": "2026-11-30T18:59:28+00:00",
+      "url": "https://www.youtube.com/watch?v=Kp3dYOfrj44",
+      "short": false
+    },
     {
       "id": "F_qsT0fpXXI",
       "title": "Maa ke shan !",
       "published": "2026-11-28T03:30:41+00:00",
       "url": "https://www.youtube.com/watch?v=F_qsT0fpXXI",
-      "short": false
-    },
-    {
-      "id": "uILjYlmFSA8",
-      "title": "TDA colony, jama Masjid, Topic; Sab sy bara dushman kon ?",
-      "published": "2026-11-28T03:27:22+00:00",
-      "url": "https://www.youtube.com/watch?v=uILjYlmFSA8",
-      "short": false
-    },
-    {
-      "id": "gr8F5PQ1x58",
-      "title": "والدین غیر مسلم بھی ھوں تو بھی حسنِ سلوک کریں",
-      "published": "2026-11-24T21:37:33+00:00",
-      "url": "https://www.youtube.com/watch?v=gr8F5PQ1x58",
       "short": false
     }
   ]
