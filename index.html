@@ -317,7 +317,7 @@
     .author-card em { font-style:italic; color:var(--text1); }
     .author-sub { font-size:0.7rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--text3); margin:0.6rem 0 0.25rem; }
     .author-book { display:grid; grid-template-columns:150px 1fr; gap:1.75rem; align-items:center; margin-top:1.5rem; padding:1.5rem; background:var(--bg-card); border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow); }
-    .author-book-cover img { display:block; width:100%; height:auto; aspect-ratio:964/1280; object-fit:cover; border-radius:4px 10px 10px 4px; box-shadow:-4px 0 0 rgba(0,0,0,0.18) inset, var(--shadow-lg); transform:rotate(-2deg); transition:transform 0.35s ease; }
+    .author-book-cover img { display:block; width:100%; height:auto; border-radius:4px 10px 10px 4px; box-shadow:-4px 0 0 rgba(0,0,0,0.18) inset, var(--shadow-lg); transform:rotate(-2deg); transition:transform 0.35s ease; }
     .author-book:hover .author-book-cover img { transform:rotate(0deg) translateY(-3px); }
     .author-book-info .author-sub { margin-top:0; }
     .author-book-title { font-family:'Cormorant Garamond',serif; font-size:1.75rem; font-weight:700; color:var(--text1); line-height:1.15; }
@@ -327,6 +327,23 @@
     .author-book-by { font-size:0.82rem; color:var(--text3); }
     .author-book-by strong { color:var(--text1); }
     .author-book-by span { font-family:'Noori Nastaleeq','Noto Nastaliq Urdu',serif; color:var(--accent); }
+    .author-book + .author-book { margin-top:1.25rem; }
+    /* Look inside: page thumbnails + viewer */
+    .book-pages { grid-column:1 / -1; width:100%; padding-top:1.25rem; border-top:1px solid var(--border-subtle); }
+    .book-pages .author-sub { margin-top:0; margin-bottom:0.75rem; }
+    .book-pages-strip { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:0.85rem; }
+    .book-page { position:relative; display:block; width:100%; aspect-ratio:5/7; padding:0; border:1px solid var(--border); border-radius:8px; overflow:hidden; background:#f4f1ea; cursor:zoom-in; box-shadow:var(--shadow); transition:transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+    .book-page:hover, .book-page:focus-visible { transform:translateY(-3px); box-shadow:var(--shadow-lg); border-color:var(--accent); }
+    .book-page:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+    .book-page img { display:block; width:100%; height:100%; object-fit:cover; object-position:top center; }
+    .book-page span { position:absolute; left:0; right:0; bottom:0; padding:1.4rem 0.6rem 0.45rem; background:linear-gradient(transparent, rgba(11,19,34,0.82)); color:#fff; font-size:0.72rem; font-weight:600; letter-spacing:0.04em; text-align:left; }
+    .page-viewer { margin:auto; width:min(92vw, 760px); max-height:94vh; padding:0; border:none; border-radius:14px; background:var(--bg-card); color:var(--text1); box-shadow:0 24px 80px rgba(0,0,0,0.5); overflow:hidden; }
+    .page-viewer::backdrop { background:rgba(6,10,20,0.82); backdrop-filter:blur(3px); }
+    .page-viewer-bar { display:flex; align-items:center; gap:0.5rem; padding:0.6rem 0.75rem 0.6rem 1.1rem; border-bottom:1px solid var(--border); }
+    .page-viewer-cap { flex:1; font-size:0.88rem; font-weight:600; color:var(--text1); }
+    .page-viewer-btn { width:38px; height:38px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; border:1px solid var(--border); background:rgba(var(--accent-rgb),0.08); color:var(--accent); cursor:pointer; transition:background 0.2s ease; }
+    .page-viewer-btn:hover { background:rgba(var(--accent-rgb),0.18); }
+    .page-viewer-img { display:block; width:100%; max-height:calc(94vh - 60px); object-fit:contain; background:#f4f1ea; }
     .author-summary { margin-top:1.5rem; padding:1.4rem 1.75rem; border-radius:16px; border-left:3px solid var(--accent); background:var(--bg-card); box-shadow:var(--shadow); font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-style:italic; color:var(--text1); line-height:1.6; }
 
     .pbuh { font-family:'Noori Nastaleeq','Noto Nastaliq Urdu',serif; font-style:normal; font-size:0.85em; font-weight:400; letter-spacing:0; text-transform:none; color:var(--madder); line-height:1; unicode-bidi:isolate; white-space:nowrap; }
@@ -388,13 +405,13 @@
     .popular-header { text-align:center; margin-bottom:2.5rem; }
     .popular-tag { display:inline-flex; align-items:center; gap:0.4rem; padding:0.35rem 0.95rem; margin-bottom:0.9rem; border-radius:50px; background:var(--madder); color:#fff; font-size:0.72rem; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; box-shadow:0 4px 14px rgba(162,51,43,0.28); }
     [data-theme="dark"] .popular-tag { color:#0B1322; }
-    .popular-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:1.75rem; max-width:1180px; margin:0 auto; }
-    @media (max-width: 860px) { .popular-grid { grid-template-columns:1fr; max-width:640px; } }
+    .popular-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:1.5rem; max-width:1180px; margin:0 auto; }
+    @media (max-width: 1024px) { .popular-grid { grid-template-columns:1fr; max-width:640px; } }
     .popular-card { margin:0; }
     .popular-card:hover { transform:translateY(-4px); }
     .popular-media { padding:1.25rem 1.25rem 0; }
     .popular-media video { display:block; width:100%; height:auto; aspect-ratio:16/9; border-radius:14px; background:#000; }
-    .popular-card .video-body { flex-direction:row; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; padding:1.25rem 1.5rem; }
+    .popular-card .video-body { flex-direction:row; align-items:center; align-content:flex-start; justify-content:space-between; gap:1rem; flex-wrap:wrap; padding:1.25rem 1.5rem; }
     .popular-card .video-desc { margin:0; flex:1 1 220px; }
     .popular-titles { flex:1 1 100%; }
     .popular-titles .lesson-title-en { margin-bottom:0; }
@@ -514,6 +531,7 @@
       .author-book { grid-template-columns:1fr; text-align:center; justify-items:center; }
       .author-book-cover { width:150px; }
       .author-book-title-ur { text-align:center; }
+      .book-pages-strip { grid-template-columns:repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width:480px) {
       .role-row { grid-template-columns:1fr; }
@@ -691,8 +709,8 @@
       </div>
       <div class="video-body">
         <div class="popular-titles">
-          <h3 class="lesson-title-ur" lang="ur" dir="rtl">قرآنِ مجید اور ہماری زندگی</h3>
-          <p class="lesson-title-en">The Holy Quran and Our Life</p>
+          <h3 class="lesson-title-ur" lang="ur" dir="rtl">قرآن فہمی اور ہم</h3>
+          <p class="lesson-title-en">Understanding the Quran and Us</p>
         </div>
         <p class="video-desc">Wasim Faizi on Layyah TV &middot; 29 min</p>
         <a href="https://www.facebook.com/share/19zrdZDFD8/" target="_blank" rel="noopener noreferrer" class="video-action-btn video-action-fb">
@@ -711,10 +729,26 @@
       </div>
       <div class="video-body">
         <div class="popular-titles">
-          <h3 class="lesson-title-ur" lang="ur" dir="rtl">اسلام اور ہماری زندگی | والدین کے بارے میں احکامات</h3>
-          <p class="lesson-title-en">Islam and Our Life | Commandments Regarding Parents</p>
+          <h3 class="lesson-title-ur" lang="ur" dir="rtl">والدین کا منفرد مقام</h3>
+          <p class="lesson-title-en">The Unique Status of Parents</p>
         </div>
         <p class="video-desc">Wasim Faizi on Layyah TV &middot; 44 min</p>
+      </div>
+    </article>
+
+    <article class="video-card popular-card reveal">
+      <div class="popular-media">
+        <video controls playsinline preload="none" poster="images/popular-3-poster.jpg" width="854" height="480">
+          <source src="videos/popular-3.mp4" type="video/mp4" />
+          Your browser can't play this video. <a href="videos/popular-3.mp4">Download it instead.</a>
+        </video>
+      </div>
+      <div class="video-body">
+        <div class="popular-titles">
+          <h3 class="lesson-title-ur" lang="ur" dir="rtl">سورۃ العصر اور ہماری زندگی</h3>
+          <p class="lesson-title-en">Surah Al-Asr and Our Life</p>
+        </div>
+        <p class="video-desc">Wasim Faizi on Layyah TV &middot; 29 min</p>
       </div>
     </article>
     </div>
@@ -945,6 +979,39 @@
             <div class="author-book-by">by <strong>Wasim Faizi</strong> &middot; <span lang="ur">وسیم فیضی</span></div>
           </div>
         </div>
+
+        <div class="author-book">
+          <div class="author-book-cover">
+            <img src="images/about-pakistan-cover.jpg" alt="Cover of the book About Pakistan (پاکستان کے بارے میں) by Prof. Wasim Faizi" width="900" height="1346" loading="lazy" />
+          </div>
+          <div class="author-book-info">
+            <div class="author-sub">Published Work &middot; Pakistan Studies</div>
+            <h3 class="author-book-title">About Pakistan</h3>
+            <div class="author-book-title-ur" lang="ur" dir="rtl">پاکستان کے بارے میں</div>
+            <p class="author-book-meaning">A study guide to the history, ideology and constitution of Pakistan</p>
+            <p class="author-book-desc">Twenty-five chapters, from Muhammad Bin Qasim and Sir Syed&rsquo;s Aligarh Movement to the Pakistan Resolution, the constitutions of 1956, 1962 and 1973, fundamental rights and the rights of women, with a timeline of key events up to 2018.</p>
+            <div class="author-book-by">by <strong>Prof. Wasim Faizi</strong> &middot; <span lang="ur">پروفیسر وسیم فیضی</span> &middot; GC University Faisalabad (Layyah Campus)</div>
+          </div>
+          <div class="book-pages">
+            <div class="author-sub">Look inside</div>
+            <div class="book-pages-strip">
+              <button type="button" class="book-page" data-full="images/about-pakistan-p09.jpg" data-caption="About Pakistan &middot; Contents (page 9)"><img src="images/about-pakistan-p09.jpg" alt="Contents page of About Pakistan" width="870" height="1385" loading="lazy" /><span>Contents</span></button>
+              <button type="button" class="book-page" data-full="images/about-pakistan-p11.jpg" data-caption="About Pakistan &middot; A Short Historic View of Pakistan (page 11)"><img src="images/about-pakistan-p11.jpg" alt="Page 11: A short historic view of Pakistan, 712 to 1939" width="878" height="1315" loading="lazy" /><span>Page 11</span></button>
+              <button type="button" class="book-page" data-full="images/about-pakistan-p12.jpg" data-caption="About Pakistan &middot; Timeline, 1938&ndash;2013 (page 12)"><img src="images/about-pakistan-p12.jpg" alt="Page 12: timeline of Pakistan, 1938 to 2013" width="856" height="1380" loading="lazy" /><span>Page 12</span></button>
+              <button type="button" class="book-page" data-full="images/about-pakistan-p13.jpg" data-caption="About Pakistan &middot; Timeline, 1959&ndash;2018 (page 13)"><img src="images/about-pakistan-p13.jpg" alt="Page 13: timeline of Pakistan, 1959 to 2018" width="807" height="1410" loading="lazy" /><span>Page 13</span></button>
+            </div>
+          </div>
+        </div>
+
+        <dialog class="page-viewer" id="page-viewer" aria-label="Book page viewer">
+          <div class="page-viewer-bar">
+            <span class="page-viewer-cap" id="page-viewer-cap"></span>
+            <button type="button" class="page-viewer-btn" data-step="-1" aria-label="Previous page"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <button type="button" class="page-viewer-btn" data-step="1" aria-label="Next page"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+            <button type="button" class="page-viewer-btn" data-close aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+          </div>
+          <img class="page-viewer-img" id="page-viewer-img" alt="" />
+        </dialog>
 
         <p class="author-summary">
           &ldquo;The life of Wasim Faizi is a beautiful blend of knowledge, wisdom, teaching and love for the Prophet <span class="pbuh" lang="ur" dir="rtl">صلی اللہ علیہ وآلہ وسلم</span> &mdash; an asset for Layyah and Pakistan.&rdquo;
@@ -1220,6 +1287,32 @@
     document.documentElement.setAttribute('data-theme', nextTheme);
     localStorage.setItem('wisdom-theme', nextTheme);
   });
+
+  // Book "Look inside": open page thumbnails in a viewer, step with arrows, close on Esc or backdrop
+  (function bookPageViewer() {
+    const dlg = document.getElementById('page-viewer');
+    const pages = [...document.querySelectorAll('.book-page')];
+    if (!dlg || !pages.length || typeof dlg.showModal !== 'function') return;
+    const img = document.getElementById('page-viewer-img');
+    const cap = document.getElementById('page-viewer-cap');
+    let i = 0;
+    const show = n => {
+      i = (n + pages.length) % pages.length;
+      const b = pages[i];
+      img.src = b.dataset.full;
+      img.alt = b.querySelector('img').alt;
+      cap.textContent = b.dataset.caption + '  ·  ' + (i + 1) + ' / ' + pages.length;
+    };
+    pages.forEach((b, n) => b.addEventListener('click', () => { show(n); dlg.showModal(); }));
+    dlg.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => show(i + Number(b.dataset.step))));
+    dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') show(i + 1);
+      if (e.key === 'ArrowLeft') show(i - 1);
+    });
+    dlg.addEventListener('close', () => pages[i].focus());
+  })();
 
   // Latest from Wisdom: 3 newest YouTube videos (data file kept fresh by a GitHub Action)
   (function loadLatestVideos() {
