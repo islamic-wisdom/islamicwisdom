@@ -1,7 +1,14 @@
 {
-  "updated": "2026-12-02T02:56:50.446Z",
+  "updated": "2026-12-05T07:59:18.379Z",
   "channel": "https://www.youtube.com/@wasimfaizi-c4e",
   "videos": [
+    {
+      "id": "Hs_uZrOhPDI",
+      "title": "قرآن اور شانِ مصطفیٰ صلی اللہ علیہ وآلہ وسلم",
+      "published": "2026-12-05T07:52:19+00:00",
+      "url": "https://www.youtube.com/watch?v=Hs_uZrOhPDI",
+      "short": false
+    },
     {
       "id": "SSkuHV4nbHU",
       "title": "ایمان",
@@ -14,13 +21,6 @@
       "title": "Muhammad Daood sahib",
       "published": "2026-11-30T22:39:06+00:00",
       "url": "https://www.youtube.com/watch?v=5o3lZCB_oJ4",
-      "short": false
-    },
-    {
-      "id": "Kp3dYOfrj44",
-      "title": "Wasim Amjad sahib",
-      "published": "2026-11-30T18:59:28+00:00",
-      "url": "https://www.youtube.com/watch?v=Kp3dYOfrj44",
       "short": false
     }
   ]
