@@ -1,7 +1,14 @@
 {
-  "updated": "2026-12-08T18:43:16.702Z",
+  "updated": "2026-12-09T21:18:18.061Z",
   "channel": "https://www.youtube.com/@wasimfaizi-c4e",
   "videos": [
+    {
+      "id": "KLjezSrBjjU",
+      "title": "تخلیقِ وقت اور شانِ مصطفیٰ صلی اللّٰہ علیہ وآلہ وَسَلَّمَ",
+      "published": "2026-12-09T18:53:33+00:00",
+      "url": "https://www.youtube.com/watch?v=KLjezSrBjjU",
+      "short": true
+    },
     {
       "id": "nYdfvpZk-jI",
       "title": "Talha saeed Sahab",
@@ -14,13 +21,6 @@
       "title": "Naat 2",
       "published": "2026-12-08T08:29:04+00:00",
       "url": "https://www.youtube.com/watch?v=taZgqUNvEMc",
-      "short": false
-    },
-    {
-      "id": "YL-JszFa3OU",
-      "title": "Hazrat Abu Bakar Sadique ki shan",
-      "published": "2026-12-08T04:09:17+00:00",
-      "url": "https://www.youtube.com/watch?v=YL-JszFa3OU",
       "short": false
     }
   ]
