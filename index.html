@@ -136,7 +136,7 @@
     .nav-links { position:relative; display:flex; align-items:center; gap:0.1rem; padding:0.3rem; border-radius:50px; background:rgba(255,255,255,0.55); border:1px solid var(--border); box-shadow:0 2px 10px rgba(20,34,61,0.05) inset; }
     [data-theme="dark"] .nav-links { background:rgba(21,33,56,0.6); }
     .nav-pill { position:absolute; top:0.3rem; bottom:0.3rem; left:0; width:0; border-radius:50px; background:var(--accent); box-shadow:0 4px 14px rgba(var(--accent-rgb),0.35); opacity:0; transition:transform 0.45s cubic-bezier(0.65,0,0.35,1), width 0.45s cubic-bezier(0.65,0,0.35,1), opacity 0.3s ease; pointer-events:none; }
-    .nav-link { position:relative; z-index:1; padding:0.5rem 0.95rem; border-radius:50px; font-size:0.86rem; font-weight:500; color:var(--text2); white-space:nowrap; transition:color 0.3s ease, background 0.2s ease; }
+    .nav-link { position:relative; z-index:1; padding:0.5rem 0.72rem; border-radius:50px; font-size:0.86rem; font-weight:500; color:var(--text2); white-space:nowrap; transition:color 0.3s ease, background 0.2s ease; }
     .nav-link:hover { color:var(--accent); background:rgba(var(--accent-rgb),0.08); }
     .nav-link.active, .nav-link.active:hover { color:var(--on-accent); background:transparent; }
     .nav-link:focus-visible, .nav-cta:focus-visible, .theme-toggle:focus-visible, .hamburger:focus-visible, .brand:focus-visible, .mobile-menu a:focus-visible { outline:2px solid var(--accent-2); outline-offset:3px; }
@@ -163,7 +163,7 @@
     [data-theme="dark"] .icon-moon { opacity: 0; transform: rotate(90deg) scale(0.5); pointer-events: none; }
     [data-theme="dark"] .theme-toggle { background: rgba(var(--accent-rgb),0.12); color: var(--accent-2); border-color: var(--border); }
 
-    .hamburger { display:none; flex-direction:column; justify-content:center; gap:5px; width:42px; height:42px; padding:0 10px; border-radius:50%; background:rgba(var(--accent-rgb),0.08); border:1px solid var(--border); cursor:pointer; }
+    .hamburger { display:none; flex-shrink:0; flex-direction:column; justify-content:center; gap:5px; width:42px; height:42px; padding:0 10px; border-radius:50%; background:rgba(var(--accent-rgb),0.08); border:1px solid var(--border); cursor:pointer; }
     .hamburger span { display:block; width:100%; height:2px; background:var(--text1); border-radius:2px; transition:transform 0.3s ease, opacity 0.2s ease; }
     .hamburger[aria-expanded="true"] span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
     .hamburger[aria-expanded="true"] span:nth-child(2) { opacity:0; }
@@ -405,12 +405,15 @@
     .popular-header { text-align:center; margin-bottom:2.5rem; }
     .popular-tag { display:inline-flex; align-items:center; gap:0.4rem; padding:0.35rem 0.95rem; margin-bottom:0.9rem; border-radius:50px; background:var(--madder); color:#fff; font-size:0.72rem; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; box-shadow:0 4px 14px rgba(162,51,43,0.28); }
     [data-theme="dark"] .popular-tag { color:#0B1322; }
-    .popular-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:1.5rem; max-width:1180px; margin:0 auto; }
-    @media (max-width: 1024px) { .popular-grid { grid-template-columns:1fr; max-width:640px; } }
+    .popular-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:1.5rem; max-width:1040px; margin:0 auto; }
+    @media (max-width: 860px) { .popular-grid { grid-template-columns:1fr; max-width:640px; } }
     .popular-card { margin:0; }
     .popular-card:hover { transform:translateY(-4px); }
     .popular-media { padding:1.25rem 1.25rem 0; }
     .popular-media video { display:block; width:100%; height:auto; aspect-ratio:16/9; border-radius:14px; background:#000; }
+    /* Facebook-hosted video: the poster shows behind the player while it loads */
+    .fb-player { position:relative; width:100%; aspect-ratio:16/9; border-radius:14px; overflow:hidden; background:#000 url("images/popular-4-poster.jpg") center / cover; }
+    .fb-player iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
     .popular-card .video-body { flex-direction:row; align-items:center; align-content:flex-start; justify-content:space-between; gap:1rem; flex-wrap:wrap; padding:1.25rem 1.5rem; }
     .popular-card .video-desc { margin:0; flex:1 1 220px; }
     .popular-titles { flex:1 1 100%; }
@@ -493,6 +496,39 @@
     .reveal { opacity:0; transform:translateY(30px); transition:opacity 0.7s ease, transform 0.7s ease; }
     .reveal.visible { opacity:1; transform:translateY(0); }
 
+    /* ============================================================ LIBRARY */
+    .library-section { padding:6rem 0; background:var(--bg-page); position:relative; overflow:hidden; border-top:1px solid var(--border-subtle); transition:background 0.35s ease; }
+    .library-header { text-align:center; margin-bottom:3rem; }
+    .library-book { position:relative; display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr); gap:3.5rem; align-items:center; max-width:960px; margin:0 auto; }
+    .library-cover { display:block; width:100%; padding:0; border-radius:4px 12px 12px 4px; overflow:hidden; box-shadow:var(--shadow-lg); transition:transform 0.3s ease; }
+    .library-cover:hover { transform:translateY(-4px); }
+    .library-cover img { width:100%; height:auto; }
+    .library-title-ur { font-family:'Noori Nastaleeq','Noto Nastaliq Urdu',serif; font-size:clamp(2rem,4vw,2.6rem); font-weight:600; line-height:2.1; color:var(--accent); direction:rtl; text-align:left; }
+    .library-title { margin-top:0.4rem; font-family:'Cormorant Garamond',serif; font-size:clamp(1.9rem,3.4vw,2.4rem); font-weight:700; line-height:1.15; color:var(--text1); }
+    .library-by { margin-top:0.5rem; font-size:0.9rem; color:var(--text2); }
+    .library-by span { font-family:'Noori Nastaleeq','Noto Nastaliq Urdu',serif; color:var(--accent); }
+    .library-desc { margin:1rem 0 1.25rem; max-width:34em; color:var(--text2); line-height:1.8; }
+    .library-parts { margin-bottom:1.5rem; border-top:1px solid var(--border); }
+    .library-parts button { display:flex; align-items:center; justify-content:space-between; gap:1rem; width:100%; padding:0.35rem 0.25rem; border-bottom:1px solid var(--border); color:var(--text1); font-size:0.92rem; font-weight:500; text-align:left; transition:color 0.2s ease, background 0.2s ease; }
+    .library-parts button:hover { color:var(--accent); background:rgba(var(--accent-rgb),0.05); }
+    .library-parts span { font-family:'Noori Nastaleeq','Noto Nastaliq Urdu',serif; font-size:1.05rem; font-weight:400; line-height:2.2; color:var(--text2); }
+    .library-cover:focus-visible, .library-parts button:focus-visible, .library-read:focus-visible { outline:2px solid var(--accent-2); outline-offset:3px; }
+
+    /* Full-screen book reader */
+    .reader { width:100vw; height:100vh; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:none; background:var(--bg-sec); color:var(--text1); overflow:hidden; }
+    .reader[open] { display:flex; flex-direction:column; }
+    .reader-bar { display:flex; align-items:center; gap:0.5rem; padding:0.6rem 1rem; background:var(--bg-card-solid); border-bottom:1px solid var(--border); }
+    .reader-title { flex:1; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-family:'Cormorant Garamond',serif; font-size:1.25rem; font-weight:700; }
+    .reader-title span { margin-left:0.6rem; font-family:'Noori Nastaleeq','Noto Nastaliq Urdu',serif; font-size:1rem; font-weight:400; color:var(--accent); }
+    .reader-count { font-size:0.85rem; color:var(--text2); white-space:nowrap; font-variant-numeric:tabular-nums; }
+    .reader-btn { flex-shrink:0; width:40px; height:40px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; border:1px solid var(--border); background:rgba(var(--accent-rgb),0.08); color:var(--accent); }
+    .reader-btn:hover { background:rgba(var(--accent-rgb),0.18); }
+    .reader-btn:disabled { opacity:0.35; cursor:default; }
+    .reader-btn:focus-visible { outline:2px solid var(--accent-2); outline-offset:2px; }
+    .reader-scroll { position:relative; flex:1; overflow:auto; overscroll-behavior:contain; outline:none; }
+    .reader-pages { margin:0 auto; padding:1rem 0; }
+    .reader-pages img { width:100%; height:auto; margin-bottom:1rem; background:#fff; box-shadow:var(--shadow); }
+
     /* ============================================================ RESPONSIVE */
     @media (max-width:900px) {
       .hero-grid { grid-template-columns:1fr; gap:2.5rem; }
@@ -503,7 +539,7 @@
       .hero-socials { justify-content:center; }
       .hero-logo-bg { display:none; }
     }
-    @media (max-width:1080px) {
+    @media (max-width:1160px) {
       .nav-links { display:none; }
       .nav-actions { margin-left:auto; }
       .hamburger { display:flex; }
@@ -511,7 +547,9 @@
     @media (min-width:561px) { .mobile-menu .mobile-cta { display:none; } }
     @media (max-width:560px) {
       .nav-cta, .brand-sub { display:none; }
-      .brand-name { font-size:1.2rem; }
+      .brand-name { font-size:clamp(0.9rem,4.6vw,1.2rem); }
+      .navbar .container { padding:0 1.1rem; }
+      .navbar-inner, .nav-actions { gap:0.6rem; }
     }
     @media (max-width:1024px) {
       .connect-grid { grid-template-columns:1fr; max-width:480px; margin:0 auto; }
@@ -532,6 +570,15 @@
       .author-book-cover { width:150px; }
       .author-book-title-ur { text-align:center; }
       .book-pages-strip { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width:768px) {
+      .library-book { grid-template-columns:1fr; gap:2rem; }
+      .library-cover { max-width:230px; margin:0 auto; }
+      .reader-bar { padding:0.5rem 0.6rem; gap:0.35rem; }
+      .reader-title { font-size:1.05rem; }
+      .reader-title span { display:none; }
+      .reader-pages { padding:0; }
+      .reader-pages img { margin-bottom:0.5rem; }
     }
     @media (max-width:480px) {
       .role-row { grid-template-columns:1fr; }
@@ -576,6 +623,7 @@
         <a href="#popular" class="nav-link">Videos</a>
         <a href="#about" class="nav-link">About</a>
         <a href="#author" class="nav-link">Scholar</a>
+        <a href="#library" class="nav-link">Library</a>
         <a href="#ayat" class="nav-link">Quranic Verses</a>
         <a href="#lessons" class="nav-link">Lessons</a>
         <a href="#connect" class="nav-link">Channels</a>
@@ -611,6 +659,7 @@
     <a href="#popular">Videos</a>
     <a href="#about">About</a>
     <a href="#author">The Scholar</a>
+    <a href="#library">Library</a>
     <a href="#ayat">Quranic Verses</a>
     <a href="#lessons">Lessons</a>
     <a href="#connect">Channels</a>
@@ -749,6 +798,26 @@
           <p class="lesson-title-en">Surah Al-Asr and Our Life</p>
         </div>
         <p class="video-desc">Wasim Faizi on Layyah TV &middot; 29 min</p>
+      </div>
+    </article>
+
+    <!-- Streamed from Layyah TV's Facebook page (too large to host here) -->
+    <article class="video-card popular-card reveal">
+      <div class="popular-media">
+        <div class="fb-player">
+          <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2FTheLayyahTv%2Fvideos%2F2077772139566357%2F&amp;show_text=false" title="How Is a Successful Nation Built? Wasim Faizi on Layyah TV" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>
+        </div>
+      </div>
+      <div class="video-body">
+        <div class="popular-titles">
+          <h3 class="lesson-title-ur" lang="ur" dir="rtl">کامیاب قوم کیسے بنتی ہے؟ سورۃ البقرہ کی روشنی میں</h3>
+          <p class="lesson-title-en">How Is a Successful Nation Built? In the Light of <span style="white-space:nowrap">Surah Al-Baqarah</span></p>
+        </div>
+        <p class="video-desc">Wasim Faizi on Layyah TV &middot; 43 min</p>
+        <a href="https://www.facebook.com/share/v/1TasPh3DDk/" target="_blank" rel="noopener noreferrer" class="video-action-btn video-action-fb">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          Watch on Facebook
+        </a>
       </div>
     </article>
     </div>
@@ -1022,6 +1091,51 @@
   </div>
 </section>
 
+<!-- ============================================================ LIBRARY -->
+<!-- Book pages are images/maqam-e-walidain/01.webp to 24.webp, loaded as the reader scrolls -->
+<section class="library-section" id="library">
+  <div class="star-pattern"></div>
+  <div class="container">
+    <div class="library-header reveal">
+      <h2 class="section-title">The <span class="accent-text">Library</span></h2>
+      <p class="section-sub">Books by Wasim Faizi, free to read here.</p>
+    </div>
+
+    <article class="library-book reveal">
+      <button type="button" class="library-cover" data-read="1" aria-label="Read Maqam-e Walidain">
+        <img src="images/maqam-e-walidain/01.webp" alt="Cover of the book Maqam-e Walidain (مقامِ والدین), compiled by Wasim Faizi" width="1400" height="2030" loading="lazy" />
+      </button>
+      <div>
+        <h3>
+          <span class="library-title-ur" lang="ur" dir="rtl" style="display:block">مقامِ والدین</span>
+          <span class="library-title" style="display:block">Maqam-e Walidain</span>
+        </h3>
+        <p class="library-by">Compiled by <strong>Wasim Faizi</strong> &middot; <span lang="ur" dir="rtl">وسیم فیضی</span> &middot; 24 pages</p>
+        <p class="library-desc">The status of parents in Islam: verses of the Quran, 41 hadith and prayers for parents, in Arabic with Urdu translation.</p>
+        <div class="library-parts">
+          <button type="button" data-read="2">Verses of the Quran <span lang="ur" dir="rtl">قرآنی آیات</span></button>
+          <button type="button" data-read="3">41 hadith <span lang="ur" dir="rtl">احادیثِ مبارکہ</span></button>
+          <button type="button" data-read="24">Prayers for parents <span lang="ur" dir="rtl">والدین کے لیے خصوصی دعائیں</span></button>
+        </div>
+        <button type="button" class="about-btn library-read" data-read="1">Read the book</button>
+      </div>
+    </article>
+  </div>
+
+  <dialog class="reader" id="reader" aria-label="Maqam-e Walidain, book reader">
+    <div class="reader-bar">
+      <div class="reader-title">Maqam-e Walidain <span lang="ur" dir="rtl">مقامِ والدین</span></div>
+      <span class="reader-count" id="reader-count"></span>
+      <button type="button" class="reader-btn" data-zoom="-1" aria-label="Zoom out"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <button type="button" class="reader-btn" data-zoom="1" aria-label="Zoom in"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button type="button" class="reader-btn" data-close aria-label="Close book"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="reader-scroll" id="reader-scroll" tabindex="0" autofocus aria-label="Book pages">
+      <div class="reader-pages" id="reader-pages"></div>
+    </div>
+  </dialog>
+</section>
+
 <!-- ============================================================ AYAT -->
 <section class="ayat-section" id="ayat">
   <div class="star-pattern"></div>
@@ -1193,6 +1307,7 @@
         <div class="footer-links">
           <a href="#about" class="footer-link">About Islamic Wisdom</a>
           <a href="#author" class="footer-link">Wasim Faizi</a>
+          <a href="#library" class="footer-link">Library</a>
           <a href="#ayat" class="footer-link">Quranic Verses</a>
           <a href="#lessons" class="footer-link">Lessons</a>
           <a href="https://www.youtube.com/@wasimfaizi-c4e" target="_blank" class="footer-link">YouTube Channel</a>
@@ -1233,7 +1348,7 @@
     const pill = wrap.querySelector('.nav-pill');
     const links = [...wrap.querySelectorAll('.nav-link'), ...mobileMenu.querySelectorAll('a:not(.mobile-cta)')];
     // Section id -> nav link it lights up (Popular and Latest both count as Videos)
-    const owner = { popular:'#popular', latest:'#popular', about:'#about', author:'#author', ayat:'#ayat', lessons:'#lessons', connect:'#connect' };
+    const owner = { popular:'#popular', latest:'#popular', about:'#about', author:'#author', library:'#library', ayat:'#ayat', lessons:'#lessons', connect:'#connect' };
     const sections = Object.keys(owner).map(id => document.getElementById(id)).filter(Boolean);
     let current;
 
@@ -1312,6 +1427,71 @@
       if (e.key === 'ArrowLeft') show(i - 1);
     });
     dlg.addEventListener('close', () => pages[i].focus());
+  })();
+
+  // Library: full-screen reader. The phone's Back button closes the book.
+  (function bookReader() {
+    const dlg = document.getElementById('reader');
+    if (!dlg || typeof dlg.showModal !== 'function') return;
+    const TOTAL = 24, ZOOMS = [1, 1.35, 1.75, 2.25, 3];
+    const box = document.getElementById('reader-scroll');
+    const pages = document.getElementById('reader-pages');
+    const count = document.getElementById('reader-count');
+    const [out, inn] = dlg.querySelectorAll('[data-zoom]');
+    let z = 0;
+
+    const build = () => {
+      for (let n = 1; n <= TOTAL; n++) {
+        const im = new Image(1400, 2030);
+        im.loading = 'lazy';
+        im.alt = 'Maqam-e Walidain, page ' + n + ' of ' + TOTAL;
+        im.src = 'images/maqam-e-walidain/' + String(n).padStart(2, '0') + '.webp';
+        pages.append(im);
+      }
+    };
+    const size = () => {
+      pages.style.width = Math.min(box.clientWidth, 820) * ZOOMS[z] + 'px';
+      out.disabled = z === 0;
+      inn.disabled = z === ZOOMS.length - 1;
+    };
+    // Resize while keeping the same spot in view; Urdu starts at the right edge
+    const resize = change => {
+      const y = (box.scrollTop + box.clientHeight / 2) / box.scrollHeight;
+      const spare = box.scrollWidth - box.clientWidth;
+      const x = spare > 1 ? box.scrollLeft / spare : 1;
+      change();
+      box.scrollTop = y * box.scrollHeight - box.clientHeight / 2;
+      box.scrollLeft = x * (box.scrollWidth - box.clientWidth);
+    };
+    const track = () => {
+      const mid = box.scrollTop + box.clientHeight / 2;
+      let n = 1;
+      [...pages.children].forEach((im, i) => { if (im.offsetTop <= mid) n = i + 1; });
+      count.textContent = n + ' / ' + TOTAL;
+    };
+    const open = n => {
+      if (!pages.children.length) build();
+      dlg.showModal();
+      document.documentElement.style.overflow = 'hidden';
+      size();
+      box.scrollTop = n === 1 ? 0 : pages.children[n - 1].offsetTop - 8;
+      track();
+      history.pushState({ reader:true }, '');
+    };
+
+    document.querySelectorAll('[data-read]').forEach(b => b.addEventListener('click', () => open(Number(b.dataset.read))));
+    dlg.querySelectorAll('[data-zoom]').forEach(b => b.addEventListener('click', () => {
+      resize(() => { z = Math.max(0, Math.min(ZOOMS.length - 1, z + Number(b.dataset.zoom))); size(); });
+      track();
+    }));
+    dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('close', () => {
+      document.documentElement.style.overflow = '';
+      if (history.state && history.state.reader) history.back();
+    });
+    window.addEventListener('popstate', () => { if (dlg.open) dlg.close(); });
+    window.addEventListener('resize', () => { if (dlg.open) { resize(size); track(); } });
+    box.addEventListener('scroll', track, { passive:true });
   })();
 
   // Latest from Wisdom: 3 newest YouTube videos (data file kept fresh by a GitHub Action)
