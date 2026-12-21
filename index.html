@@ -1092,7 +1092,7 @@
 </section>
 
 <!-- ============================================================ LIBRARY -->
-<!-- Book pages are images/maqam-e-walidain/01.webp to 24.webp, loaded as the reader scrolls -->
+<!-- Book pages are images/maqam-e-walidain/01.webp to 40.webp (cover.webp is page 1 without its margin), loaded as the reader scrolls -->
 <section class="library-section" id="library">
   <div class="star-pattern"></div>
   <div class="container">
@@ -1103,19 +1103,19 @@
 
     <article class="library-book reveal">
       <button type="button" class="library-cover" data-read="1" aria-label="Read Maqam-e Walidain">
-        <img src="images/maqam-e-walidain/01.webp" alt="Cover of the book Maqam-e Walidain (مقامِ والدین), compiled by Wasim Faizi" width="1400" height="2030" loading="lazy" />
+        <img src="images/maqam-e-walidain/cover.webp" alt="Cover of the book Maqam-e Walidain (مقامِ والدین), compiled by Wasim Faizi" width="1197" height="1743" loading="lazy" />
       </button>
       <div>
         <h3>
           <span class="library-title-ur" lang="ur" dir="rtl" style="display:block">مقامِ والدین</span>
           <span class="library-title" style="display:block">Maqam-e Walidain</span>
         </h3>
-        <p class="library-by">Compiled by <strong>Wasim Faizi</strong> &middot; <span lang="ur" dir="rtl">وسیم فیضی</span> &middot; 24 pages</p>
+        <p class="library-by">Compiled by <strong>Wasim Faizi</strong> &middot; <span lang="ur" dir="rtl">وسیم فیضی</span> &middot; 40 pages</p>
         <p class="library-desc">The status of parents in Islam: verses of the Quran, 41 hadith and prayers for parents, in Arabic with Urdu translation.</p>
         <div class="library-parts">
-          <button type="button" data-read="2">Verses of the Quran <span lang="ur" dir="rtl">قرآنی آیات</span></button>
-          <button type="button" data-read="3">41 hadith <span lang="ur" dir="rtl">احادیثِ مبارکہ</span></button>
-          <button type="button" data-read="24">Prayers for parents <span lang="ur" dir="rtl">والدین کے لیے خصوصی دعائیں</span></button>
+          <button type="button" data-read="5">Verses of the Quran <span lang="ur" dir="rtl">قرآنی آیات</span></button>
+          <button type="button" data-read="7">41 hadith <span lang="ur" dir="rtl">احادیثِ مبارکہ</span></button>
+          <button type="button" data-read="40">Prayers for parents <span lang="ur" dir="rtl">والدین کے لیے خصوصی دعائیں</span></button>
         </div>
         <button type="button" class="about-btn library-read" data-read="1">Read the book</button>
       </div>
@@ -1433,7 +1433,7 @@
   (function bookReader() {
     const dlg = document.getElementById('reader');
     if (!dlg || typeof dlg.showModal !== 'function') return;
-    const TOTAL = 24, ZOOMS = [1, 1.35, 1.75, 2.25, 3];
+    const TOTAL = 40, ZOOMS = [1, 1.35, 1.75, 2.25, 3];
     const box = document.getElementById('reader-scroll');
     const pages = document.getElementById('reader-pages');
     const count = document.getElementById('reader-count');
@@ -1442,7 +1442,7 @@
 
     const build = () => {
       for (let n = 1; n <= TOTAL; n++) {
-        const im = new Image(1400, 2030);
+        const im = new Image(1400, 1981);
         im.loading = 'lazy';
         im.alt = 'Maqam-e Walidain, page ' + n + ' of ' + TOTAL;
         im.src = 'images/maqam-e-walidain/' + String(n).padStart(2, '0') + '.webp';
