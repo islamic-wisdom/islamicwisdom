@@ -527,6 +527,7 @@
     .reader-btn:focus-visible { outline:2px solid var(--accent-2); outline-offset:2px; }
     .reader-scroll { position:relative; flex:1; overflow:auto; overscroll-behavior:contain; outline:none; }
     .reader-pages { margin:0 auto; padding:1rem 0; }
+    .reader-pages picture { display:block; }
     .reader-pages img { width:100%; height:auto; margin-bottom:1rem; background:#fff; box-shadow:var(--shadow); }
 
     /* ============================================================ RESPONSIVE */
@@ -1092,7 +1093,7 @@
 </section>
 
 <!-- ============================================================ LIBRARY -->
-<!-- Book pages are images/maqam-e-walidain/01.webp to 40.webp (cover.webp is page 1 without its margin), loaded as the reader scrolls -->
+<!-- Book pages are images/maqam-e-walidain/01.webp (cover) to 40.webp, with larger-text versions of the same pages for phones in phone/. Loaded as the reader scrolls -->
 <section class="library-section" id="library">
   <div class="star-pattern"></div>
   <div class="container">
@@ -1103,14 +1104,14 @@
 
     <article class="library-book reveal">
       <button type="button" class="library-cover" data-read="1" aria-label="Read Maqam-e Walidain">
-        <img src="images/maqam-e-walidain/cover.webp" alt="Cover of the book Maqam-e Walidain (مقامِ والدین), compiled by Wasim Faizi" width="1197" height="1743" loading="lazy" />
+        <img src="images/maqam-e-walidain/01.webp" alt="Cover of the book Maqam-e Walidain (مقامِ والدین), compiled by Wasim Faizi" width="1197" height="1743" loading="lazy" />
       </button>
       <div>
         <h3>
           <span class="library-title-ur" lang="ur" dir="rtl" style="display:block">مقامِ والدین</span>
           <span class="library-title" style="display:block">Maqam-e Walidain</span>
         </h3>
-        <p class="library-by">Compiled by <strong>Wasim Faizi</strong> &middot; <span lang="ur" dir="rtl">وسیم فیضی</span> &middot; 40 pages</p>
+        <p class="library-by">Compiled by <strong>Wasim Faizi</strong> &middot; <span lang="ur" dir="rtl">وسیم فیضی</span> &middot; 39 pages</p>
         <p class="library-desc">The status of parents in Islam: verses of the Quran, 41 hadith and prayers for parents, in Arabic with Urdu translation.</p>
         <div class="library-parts">
           <button type="button" data-read="5">Verses of the Quran <span lang="ur" dir="rtl">قرآنی آیات</span></button>
@@ -1433,7 +1434,12 @@
   (function bookReader() {
     const dlg = document.getElementById('reader');
     if (!dlg || typeof dlg.showModal !== 'function') return;
+    // Image 1 is the cover, so image n carries the printed page number n - 1
     const TOTAL = 40, ZOOMS = [1, 1.35, 1.75, 2.25, 3];
+    const label = n => n === 1 ? 'Cover' : (n - 1) + ' / ' + (TOTAL - 1);
+    // Heights of the phone pages (all 1170 wide), so the scroll position is right before they load
+    const PHONE_H = [1704, 1827, 1827, 1974, 1794, 3771, 1794, 1794, 2343, 1794, 4248, 2055, 1794, 3384, 4281, 1794, 3708, 3582, 3582, 3420,
+      4605, 1794, 4821, 4905, 3612, 1794, 4155, 4284, 4119, 4572, 3705, 2217, 1794, 4731, 3960, 3258, 1929, 2916, 2343, 3486];
     const box = document.getElementById('reader-scroll');
     const pages = document.getElementById('reader-pages');
     const count = document.getElementById('reader-count');
@@ -1442,11 +1448,19 @@
 
     const build = () => {
       for (let n = 1; n <= TOTAL; n++) {
-        const im = new Image(1400, 1981);
+        const file = String(n).padStart(2, '0') + '.webp';
+        const pic = document.createElement('picture');
+        const phone = document.createElement('source');
+        phone.media = '(max-width:600px)';
+        phone.width = 1170;
+        phone.height = PHONE_H[n - 1];
+        phone.srcset = 'images/maqam-e-walidain/phone/' + file;
+        const im = n === 1 ? new Image(1197, 1743) : new Image(1241, 1873);
         im.loading = 'lazy';
-        im.alt = 'Maqam-e Walidain, page ' + n + ' of ' + TOTAL;
-        im.src = 'images/maqam-e-walidain/' + String(n).padStart(2, '0') + '.webp';
-        pages.append(im);
+        im.alt = 'Maqam-e Walidain, ' + (n === 1 ? 'cover' : 'page ' + (n - 1) + ' of ' + (TOTAL - 1));
+        pic.append(phone, im);
+        im.src = 'images/maqam-e-walidain/' + file;
+        pages.append(pic);
       }
     };
     const size = () => {
@@ -1455,20 +1469,22 @@
       inn.disabled = z === ZOOMS.length - 1;
     };
     // Resize while keeping the same spot in view; Urdu starts at the right edge
+    const current = () => {
+      const mid = box.scrollTop + box.clientHeight / 2;
+      let n = 1;
+      [...pages.children].forEach((p, i) => { if (p.offsetTop <= mid) n = i + 1; });
+      return n;
+    };
     const resize = change => {
-      const y = (box.scrollTop + box.clientHeight / 2) / box.scrollHeight;
+      const page = pages.children[current() - 1];
+      const y = (box.scrollTop + box.clientHeight / 2 - page.offsetTop) / page.offsetHeight;
       const spare = box.scrollWidth - box.clientWidth;
       const x = spare > 1 ? box.scrollLeft / spare : 1;
       change();
-      box.scrollTop = y * box.scrollHeight - box.clientHeight / 2;
+      box.scrollTop = page.offsetTop + y * page.offsetHeight - box.clientHeight / 2;
       box.scrollLeft = x * (box.scrollWidth - box.clientWidth);
     };
-    const track = () => {
-      const mid = box.scrollTop + box.clientHeight / 2;
-      let n = 1;
-      [...pages.children].forEach((im, i) => { if (im.offsetTop <= mid) n = i + 1; });
-      count.textContent = n + ' / ' + TOTAL;
-    };
+    const track = () => { count.textContent = label(current()); };
     const open = n => {
       if (!pages.children.length) build();
       dlg.showModal();
