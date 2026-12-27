@@ -501,10 +501,11 @@
     .library-section { padding:6rem 0; background:var(--bg-page); position:relative; overflow:hidden; border-top:1px solid var(--border-subtle); transition:background 0.35s ease; }
     .library-header { text-align:center; margin-bottom:3rem; }
     .library-book { position:relative; display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr); gap:3.5rem; align-items:center; max-width:960px; margin:0 auto; }
+    .library-book + .library-book { margin-top:5rem; }
     .library-cover { display:block; width:100%; padding:0; border-radius:4px 12px 12px 4px; overflow:hidden; box-shadow:var(--shadow-lg); transition:transform 0.3s ease; }
     .library-cover:hover { transform:translateY(-4px); }
     .library-cover img { width:100%; height:auto; }
-    .library-title-ur { font-family:'Noori Nastaleeq','Noto Nastaliq Urdu',serif; font-size:clamp(2rem,4vw,2.6rem); font-weight:600; line-height:2.1; color:var(--accent); direction:rtl; text-align:left; }
+    .library-title-ur { font-family:'Noori Nastaleeq','Noto Nastaliq Urdu',serif; font-size:clamp(2rem,4vw,2.6rem); font-weight:600; line-height:2.1; color:var(--accent); direction:rtl; text-align:left; text-wrap:balance; }
     .library-title { margin-top:0.4rem; font-family:'Cormorant Garamond',serif; font-size:clamp(1.9rem,3.4vw,2.4rem); font-weight:700; line-height:1.15; color:var(--text1); }
     .library-by { margin-top:0.5rem; font-size:0.9rem; color:var(--text2); }
     .library-by span { font-family:'Noori Nastaleeq','Noto Nastaliq Urdu',serif; color:var(--accent); }
@@ -1114,7 +1115,8 @@
 </section>
 
 <!-- ============================================================ LIBRARY -->
-<!-- Book pages are images/maqam-e-walidain/01.webp (cover) to 42.webp, with larger-text versions of the same pages for phones in phone/. Loaded as the reader scrolls -->
+<!-- Each book has its pages in images/<book>/01.webp (cover), 02.webp..., with larger-text versions of the same pages for phones in phone/.
+     They load as the reader scrolls. Page counts and sizes are in BOOKS in the bookReader script -->
 <section class="library-section" id="library">
   <div class="star-pattern"></div>
   <div class="container">
@@ -1123,7 +1125,7 @@
       <p class="section-sub">Books by Wasim Faizi, free to read here.</p>
     </div>
 
-    <article class="library-book reveal">
+    <article class="library-book reveal" data-book="maqam-e-walidain">
       <button type="button" class="library-cover" data-read="1" aria-label="Read Maqam-e Walidain">
         <img src="images/maqam-e-walidain/01.webp" alt="Cover of the book Maqam-e Walidain (مقامِ والدین), compiled by Wasim Faizi" width="1197" height="1743" loading="lazy" />
       </button>
@@ -1142,11 +1144,31 @@
         <button type="button" class="about-btn library-read" data-read="1">Read the book</button>
       </div>
     </article>
+
+    <article class="library-book reveal" data-book="waqia-e-miraj">
+      <button type="button" class="library-cover" data-read="1" aria-label="Read Waqia-e-Miraj">
+        <img src="images/waqia-e-miraj/01.webp" alt="Cover of the book Waqia-e-Miraj aur Ultra Modern Science ki Jhalkiyan (واقعۂ معراج اور الٹرا ماڈرن سائنس کی جھلکیاں) by Wasim Faizi" width="1241" height="1756" loading="lazy" />
+      </button>
+      <div>
+        <h3>
+          <span class="library-title-ur" lang="ur" dir="rtl" style="display:block">واقعۂ معراج اور الٹرا ماڈرن سائنس کی جھلکیاں</span>
+          <span class="library-title" style="display:block">Waqia-e-Miraj aur Ultra Modern Science ki Jhalkiyan</span>
+        </h3>
+        <p class="library-by">By <strong>Wasim Faizi</strong> &middot; <span lang="ur" dir="rtl">وسیم فیضی</span> &middot; 32 pages</p>
+        <p class="library-desc">The Miraj of the Prophet <span class="pbuh" lang="ur" dir="rtl">صلی اللہ علیہ وآلہ وسلم</span> in the light of the Quran and hadith, and the pointers to modern science and inventions the author finds in it. In Urdu.</p>
+        <div class="library-parts">
+          <button type="button" data-read="6">Miraj in the Quran <span lang="ur" dir="rtl">قرآنِ مجید کی روشنی میں</span></button>
+          <button type="button" data-read="10">The event and early scientific explanations <span lang="ur" dir="rtl">خلاصہ اور سائنسی توجیہات</span></button>
+          <button type="button" data-read="18">Scientific insights and modern inventions <span lang="ur" dir="rtl">سائنسی اشارات و جدید ایجادات</span></button>
+        </div>
+        <button type="button" class="about-btn library-read" data-read="1">Read the book</button>
+      </div>
+    </article>
   </div>
 
-  <dialog class="reader" id="reader" aria-label="Maqam-e Walidain, book reader">
+  <dialog class="reader" id="reader" aria-label="Book reader">
     <div class="reader-bar">
-      <div class="reader-title">Maqam-e Walidain <span lang="ur" dir="rtl">مقامِ والدین</span></div>
+      <div class="reader-title" id="reader-title"></div>
       <span class="reader-count" id="reader-count"></span>
       <button type="button" class="reader-btn" data-zoom="-1" aria-label="Zoom out"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
       <button type="button" class="reader-btn" data-zoom="1" aria-label="Zoom in"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -1455,32 +1477,46 @@
   (function bookReader() {
     const dlg = document.getElementById('reader');
     if (!dlg || typeof dlg.showModal !== 'function') return;
-    // Image 1 is the cover, so image n carries the printed page number n - 1
-    const TOTAL = 42, ZOOMS = [1, 1.35, 1.75, 2.25, 3];
-    const label = n => n === 1 ? 'Cover' : (n - 1) + ' / ' + (TOTAL - 1);
-    // Heights of the phone pages (all 1170 wide), so the scroll position is right before they load
-    const PHONE_H = [1704, 1827, 1827, 1974, 1794, 3771, 1794, 1794, 2343, 1794, 4248, 2055, 1794, 3384, 4281, 1794, 3708, 3582, 3582, 3420,
-      4605, 1794, 4821, 4905, 3612, 1794, 4155, 4284, 4119, 4572, 3705, 2217, 1794, 4731, 3960, 3258, 1929, 2916, 2343, 3294, 2790, 3489];
+    // first: printed number of the page after the cover. cover, page: image sizes.
+    // phone: heights of the phone pages (all 1170 wide), so the scroll position is right before they load
+    const BOOKS = {
+      'maqam-e-walidain': { title:'Maqam-e Walidain', ur:'مقامِ والدین', first:1, cover:[1197, 1743], page:[1241, 1873],
+        phone:[1704, 1827, 1827, 1974, 1794, 3771, 1794, 1794, 2343, 1794, 4248, 2055, 1794, 3384, 4281, 1794, 3708, 3582, 3582, 3420,
+          4605, 1794, 4821, 4905, 3612, 1794, 4155, 4284, 4119, 4572, 3705, 2217, 1794, 4731, 3960, 3258, 1929, 2916, 2343, 3294, 2790, 3489] },
+      'waqia-e-miraj': { title:'Waqia-e-Miraj', ur:'واقعۂ معراج', first:2, cover:[1241, 1756], page:[1241, 1920],
+        phone:[1655, 1721, 1717, 1589, 1458, 1283, 1379, 1358, 1264, 1129, 1305, 1284, 1563, 1194, 1720, 1731, 1087, 368, 1731, 1229,
+          1471, 895, 1651, 1558, 768, 922, 1731, 1419, 1326, 1495, 1011, 1614] }
+    };
+    const ZOOMS = [1, 1.35, 1.75, 2.25, 3];
     const box = document.getElementById('reader-scroll');
     const pages = document.getElementById('reader-pages');
     const count = document.getElementById('reader-count');
     const [out, inn] = dlg.querySelectorAll('[data-zoom]');
-    let z = 0;
+    const title = document.getElementById('reader-title');
+    let z = 0, id = '', book = null;
+    const number = n => n - 2 + book.first;
+    const label = n => n === 1 ? 'Cover' : number(n) + ' / ' + number(book.phone.length);
 
     const build = () => {
-      for (let n = 1; n <= TOTAL; n++) {
+      const ur = document.createElement('span');
+      ur.lang = 'ur'; ur.dir = 'rtl'; ur.textContent = book.ur;
+      title.replaceChildren(book.title + ' ', ur);
+      dlg.setAttribute('aria-label', book.title + ', book reader');
+      pages.replaceChildren();
+      z = 0;
+      for (let n = 1; n <= book.phone.length; n++) {
         const file = String(n).padStart(2, '0') + '.webp';
         const pic = document.createElement('picture');
         const phone = document.createElement('source');
         phone.media = '(max-width:600px)';
         phone.width = 1170;
-        phone.height = PHONE_H[n - 1];
-        phone.srcset = 'images/maqam-e-walidain/phone/' + file;
-        const im = n === 1 ? new Image(1197, 1743) : new Image(1241, 1873);
+        phone.height = book.phone[n - 1];
+        phone.srcset = 'images/' + id + '/phone/' + file;
+        const im = new Image(...(n === 1 ? book.cover : book.page));
         im.loading = 'lazy';
-        im.alt = 'Maqam-e Walidain, ' + (n === 1 ? 'cover' : 'page ' + (n - 1) + ' of ' + (TOTAL - 1));
+        im.alt = book.title + ', ' + (n === 1 ? 'cover' : 'page ' + number(n) + ' of ' + number(book.phone.length));
         pic.append(phone, im);
-        im.src = 'images/maqam-e-walidain/' + file;
+        im.src = 'images/' + id + '/' + file;
         pages.append(pic);
       }
     };
@@ -1505,9 +1541,19 @@
       box.scrollTop = page.offsetTop + y * page.offsetHeight - box.clientHeight / 2;
       box.scrollLeft = x * (box.scrollWidth - box.clientWidth);
     };
-    const track = () => { count.textContent = label(current()); };
-    const open = n => {
-      if (!pages.children.length) build();
+    // The page showing most of itself; the first one if several short pages fit the screen
+    const track = () => {
+      const top = box.scrollTop, h = box.clientHeight;
+      let n = 1, best = 0;
+      [...pages.children].forEach((p, i) => {
+        const seen = Math.min(p.offsetTop + p.offsetHeight, top + h) - Math.max(p.offsetTop, top);
+        const share = seen / Math.min(p.offsetHeight, h);
+        if (share > best + 0.01) { best = share; n = i + 1; }
+      });
+      count.textContent = label(n);
+    };
+    const open = (name, n) => {
+      if (name !== id) { id = name; book = BOOKS[id]; build(); }
       dlg.showModal();
       document.documentElement.style.overflow = 'hidden';
       size();
@@ -1516,7 +1562,7 @@
       history.pushState({ reader:true }, '');
     };
 
-    document.querySelectorAll('[data-read]').forEach(b => b.addEventListener('click', () => open(Number(b.dataset.read))));
+    document.querySelectorAll('[data-read]').forEach(b => b.addEventListener('click', () => open(b.closest('[data-book]').dataset.book, Number(b.dataset.read))));
     dlg.querySelectorAll('[data-zoom]').forEach(b => b.addEventListener('click', () => {
       resize(() => { z = Math.max(0, Math.min(ZOOMS.length - 1, z + Number(b.dataset.zoom))); size(); });
       track();
