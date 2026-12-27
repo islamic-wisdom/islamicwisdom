@@ -1114,7 +1114,7 @@
 </section>
 
 <!-- ============================================================ LIBRARY -->
-<!-- Book pages are images/maqam-e-walidain/01.webp (cover) to 40.webp, with larger-text versions of the same pages for phones in phone/. Loaded as the reader scrolls -->
+<!-- Book pages are images/maqam-e-walidain/01.webp (cover) to 42.webp, with larger-text versions of the same pages for phones in phone/. Loaded as the reader scrolls -->
 <section class="library-section" id="library">
   <div class="star-pattern"></div>
   <div class="container">
@@ -1132,12 +1132,12 @@
           <span class="library-title-ur" lang="ur" dir="rtl" style="display:block">مقامِ والدین</span>
           <span class="library-title" style="display:block">Maqam-e Walidain</span>
         </h3>
-        <p class="library-by">Compiled by <strong>Wasim Faizi</strong> &middot; <span lang="ur" dir="rtl">وسیم فیضی</span> &middot; 39 pages</p>
-        <p class="library-desc">The status of parents in Islam: verses of the Quran, 41 hadith and prayers for parents, in Arabic with Urdu translation.</p>
+        <p class="library-by">Compiled by <strong>Wasim Faizi</strong> &middot; <span lang="ur" dir="rtl">وسیم فیضی</span> &middot; 41 pages</p>
+        <p class="library-desc">The status of parents in Islam: verses of the Quran, 43 hadith and prayers for parents, in Arabic with Urdu translation.</p>
         <div class="library-parts">
           <button type="button" data-read="5">Verses of the Quran <span lang="ur" dir="rtl">قرآنی آیات</span></button>
-          <button type="button" data-read="7">41 hadith <span lang="ur" dir="rtl">احادیثِ مبارکہ</span></button>
-          <button type="button" data-read="40">Prayers for parents <span lang="ur" dir="rtl">والدین کے لیے خصوصی دعائیں</span></button>
+          <button type="button" data-read="7">43 hadith <span lang="ur" dir="rtl">احادیثِ مبارکہ</span></button>
+          <button type="button" data-read="42">Prayers for parents <span lang="ur" dir="rtl">والدین کے لیے خصوصی دعائیں</span></button>
         </div>
         <button type="button" class="about-btn library-read" data-read="1">Read the book</button>
       </div>
@@ -1456,11 +1456,11 @@
     const dlg = document.getElementById('reader');
     if (!dlg || typeof dlg.showModal !== 'function') return;
     // Image 1 is the cover, so image n carries the printed page number n - 1
-    const TOTAL = 40, ZOOMS = [1, 1.35, 1.75, 2.25, 3];
+    const TOTAL = 42, ZOOMS = [1, 1.35, 1.75, 2.25, 3];
     const label = n => n === 1 ? 'Cover' : (n - 1) + ' / ' + (TOTAL - 1);
     // Heights of the phone pages (all 1170 wide), so the scroll position is right before they load
     const PHONE_H = [1704, 1827, 1827, 1974, 1794, 3771, 1794, 1794, 2343, 1794, 4248, 2055, 1794, 3384, 4281, 1794, 3708, 3582, 3582, 3420,
-      4605, 1794, 4821, 4905, 3612, 1794, 4155, 4284, 4119, 4572, 3705, 2217, 1794, 4731, 3960, 3258, 1929, 2916, 2343, 3486];
+      4605, 1794, 4821, 4905, 3612, 1794, 4155, 4284, 4119, 4572, 3705, 2217, 1794, 4731, 3960, 3258, 1929, 2916, 2343, 3294, 2790, 3489];
     const box = document.getElementById('reader-scroll');
     const pages = document.getElementById('reader-pages');
     const count = document.getElementById('reader-count');
