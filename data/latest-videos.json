@@ -1,7 +1,14 @@
 {
-  "updated": "2026-12-25T18:48:36.592Z",
+  "updated": "2026-12-27T13:34:27.972Z",
   "channel": "https://www.youtube.com/@wasimfaizi-c4e",
   "videos": [
+    {
+      "id": "_Nqf3chNhxY",
+      "title": "سردیوں میں پانی پینا",
+      "published": "2026-12-27T10:44:53+00:00",
+      "url": "https://www.youtube.com/watch?v=_Nqf3chNhxY",
+      "short": true
+    },
     {
       "id": "pBMxGbOnDnU",
       "title": "معراج النبی ﷺ |  وسیم فیضی",
@@ -14,13 +21,6 @@
       "title": "مولائے کائنات مولا علی کرم اللہ وجہہ",
       "published": "2026-12-25T15:04:08+00:00",
       "url": "https://www.youtube.com/watch?v=-GNjxXfS1WA",
-      "short": false
-    },
-    {
-      "id": "WUCA45L2cDk",
-      "title": "go to makka Madina",
-      "published": "2026-12-21T17:54:10+00:00",
-      "url": "https://www.youtube.com/watch?v=WUCA45L2cDk",
       "short": false
     }
   ]
