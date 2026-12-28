@@ -1,7 +1,14 @@
 {
-  "updated": "2026-12-27T13:34:27.972Z",
+  "updated": "2026-12-28T22:38:49.975Z",
   "channel": "https://www.youtube.com/@wasimfaizi-c4e",
   "videos": [
+    {
+      "id": "II9mYesNjSc",
+      "title": "Insan aur Maqsad e Hayat",
+      "published": "2026-12-28T15:33:11+00:00",
+      "url": "https://www.youtube.com/watch?v=II9mYesNjSc",
+      "short": false
+    },
     {
       "id": "_Nqf3chNhxY",
       "title": "سردیوں میں پانی پینا",
@@ -14,13 +21,6 @@
       "title": "معراج النبی ﷺ |  وسیم فیضی",
       "published": "2026-12-25T17:29:32+00:00",
       "url": "https://www.youtube.com/watch?v=pBMxGbOnDnU",
-      "short": false
-    },
-    {
-      "id": "-GNjxXfS1WA",
-      "title": "مولائے کائنات مولا علی کرم اللہ وجہہ",
-      "published": "2026-12-25T15:04:08+00:00",
-      "url": "https://www.youtube.com/watch?v=-GNjxXfS1WA",
       "short": false
     }
   ]
