@@ -1,7 +1,14 @@
 {
-  "updated": "2026-12-31T17:18:57.172Z",
+  "updated": "2027-01-02T16:24:18.712Z",
   "channel": "https://www.youtube.com/@wasimfaizi-c4e",
   "videos": [
+    {
+      "id": "bVYDrbsfXqM",
+      "title": "شبِ معراجِ النبی صلی اللّٰہ علیہ وآلہ وَسَلَّمَ",
+      "published": "2027-01-02T14:15:04+00:00",
+      "url": "https://www.youtube.com/watch?v=bVYDrbsfXqM",
+      "short": true
+    },
     {
       "id": "Q4NGhc7hlHQ",
       "title": "شبِ معراج",
@@ -14,13 +21,6 @@
       "title": "شبِ معراج",
       "published": "2026-12-30T13:25:26+00:00",
       "url": "https://www.youtube.com/watch?v=kZpm7waSLPs",
-      "short": false
-    },
-    {
-      "id": "II9mYesNjSc",
-      "title": "Insan aur Maqsad e Hayat",
-      "published": "2026-12-28T15:33:11+00:00",
-      "url": "https://www.youtube.com/watch?v=II9mYesNjSc",
       "short": false
     }
   ]
